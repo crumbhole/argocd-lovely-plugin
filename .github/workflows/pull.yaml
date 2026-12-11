@@ -97,7 +97,12 @@ jobs:
       - name: "Deploy Argocd/Lovely"
         run: |
           docker load < /tmp/lovely-cmp/lovely-cmp.tar
-          docker push k3d-registry.localhost:5000/lovely
+          # The k3d registry is plain HTTP. With Docker's containerd image
+          # store (ubuntu-26.04 runners) a push to k3d-registry.localhost
+          # insists on HTTPS, but a push to localhost falls back to HTTP.
+          # The cluster still pulls it as k3d-registry.localhost:5000/lovely.
+          docker tag k3d-registry.localhost:5000/lovely localhost:5000/lovely
+          docker push localhost:5000/lovely
           kubectl apply --server-side -k .github/workflows/assets/bootstrap/argocd-cmp-${{ matrix.argocd_version }}
           kubectl -n argocd rollout status statefulset/argocd-application-controller
           kubectl -n argocd rollout status deployment/argocd-repo-server
