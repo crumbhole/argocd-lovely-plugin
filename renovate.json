@@ -9,9 +9,6 @@
   "extends": [
     "config:recommended"
   ],
-  "postUpdateOptions": [
-    "gomodGoVersionUpdate"
-  ],
   "ignorePaths": [
     "test_errors/**",
     "test/**"
@@ -83,6 +80,19 @@
       ],
       "matchCurrentVersion": "/^v3\\./",
       "allowedVersions": "<4.0.0"
+    },
+    {
+      "description": "Bump the go directive in go.mod to new Go releases",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepNames": [
+        "go"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
     },
     {
       "matchUpdateTypes": [
