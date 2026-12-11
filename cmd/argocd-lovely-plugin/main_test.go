@@ -11,7 +11,7 @@ import (
 	"github.com/hexops/gotextdiff"
 	"github.com/hexops/gotextdiff/myers"
 	"github.com/hexops/gotextdiff/span"
-	"github.com/otiai10/copy"
+	copydir "github.com/otiai10/copy"
 	"gopkg.in/yaml.v3"
 )
 
@@ -148,12 +148,12 @@ func TestDirectories(t *testing.T) {
 	if err != nil {
 		t.Error(err)
 	}
-	opt := copy.Options{
-		OnDirExists: func(_ string, _ string) copy.DirExistsAction {
-			return copy.Replace
+	opt := copydir.Options{
+		OnDirExists: func(_ string, _ string) copydir.DirExistsAction {
+			return copydir.Replace
 		},
 	}
-	err = copy.Copy(normalPath, copyPath, opt)
+	err = copydir.Copy(normalPath, copyPath, opt)
 	if err != nil {
 		t.Error(err)
 	}
