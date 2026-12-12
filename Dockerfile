@@ -7,7 +7,7 @@ ARG YQ_VERSION=v4.54.3
 ARG KUSTOMIZE_VERSION=5.8.3
  # https://github.com/helm/helm/releases
  # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.1
+ARG HELM_VERSION=v4.3.3
  # Helm v3, shipped alongside v4 as /usr/local/bin/helm3
  # https://github.com/helm/helm/releases
  # renovate: datasource=github-releases depName=helm/helm
