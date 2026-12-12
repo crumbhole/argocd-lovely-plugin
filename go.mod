@@ -1,6 +1,6 @@
 module github.com/crumbhole/argocd-lovely-plugin
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/evanphx/json-patch v5.9.11+incompatible
