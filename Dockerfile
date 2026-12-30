@@ -14,7 +14,7 @@ ARG HELM_VERSION=v4.3.1
 ARG HELM3_VERSION=v3.22.2
  # https://github.com/helmfile/helmfile/releases
  # renovate: datasource=github-releases depName=helmfile/helmfile
-ARG HELMFILE_VERSION=v1.9.0
+ARG HELMFILE_VERSION=v1.10.0
 
 ARG LOVELY_VERSION
 
