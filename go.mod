@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/evanphx/json-patch v5.9.11+incompatible
 	github.com/go-andiamo/splitter v1.2.5
-	github.com/gomarkdown/markdown v0.0.0-20261212190629-88835f076b9d
+	github.com/gomarkdown/markdown v0.0.0-20270101232126-58faeeffe4d3
 	github.com/hexops/gotextdiff v1.0.3
 	github.com/otiai10/copy v1.14.1
 	github.com/stretchr/testify v1.12.1
